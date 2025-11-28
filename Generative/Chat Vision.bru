@@ -1,0 +1,43 @@
+meta {
+  name: Chat Vision
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://senopati-elysia.vercel.app/api/vision
+  body: multipartForm
+  auth: inherit
+}
+
+body:json {
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          { "type": "text", "text": "Jelaskan gambar ini" },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  
+}
+
+body:multipart-form {
+  prompt: gambar apa itu
+  systemPrompt: Kamu AI yang ramah
+  messages: []
+  image: @file(C:\Users\ararya\Downloads\image.webp)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

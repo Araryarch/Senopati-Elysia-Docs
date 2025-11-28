@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Senopati Elysia",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
