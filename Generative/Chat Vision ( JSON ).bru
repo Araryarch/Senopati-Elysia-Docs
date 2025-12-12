@@ -1,0 +1,32 @@
+meta {
+  name: Chat Vision ( JSON )
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{URL}}/api/vision
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "prompt": "describe this image",
+    "systemPrompt": "optional system prompt",
+    "messages": [],
+    "image": "ur base64 bro"
+  }
+}
+
+body:multipart-form {
+  prompt: gambar apa itu
+  systemPrompt: Kamu AI yang ramah
+  messages: []
+  image: @file(/home/ararya/Pictures/hutao.jpg)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
